@@ -1,0 +1,26 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+*.key
+*.pem
+
+# Java / Spring Boot / Maven
+medicare-backend/target/
+medicare-backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+
+# Node / React
+medicare-frontend/node_modules/
+medicare-frontend/dist/
+medicare-frontend/build/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
