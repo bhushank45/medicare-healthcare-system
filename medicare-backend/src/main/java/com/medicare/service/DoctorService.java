@@ -1,8 +1,10 @@
 package com.medicare.service;
 
 import com.medicare.entity.Doctor;
+import com.medicare.exception.DoctorNotFoundException;
 import com.medicare.repository.DoctorRepository;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
@@ -10,7 +12,7 @@ public class DoctorService {
     private final DoctorRepository doctorRepository;
 
     //Constructor Injection no @AutoWired
-    public DoctorService(DoctorRepository doctorRepository){
+    public DoctorService(DoctorRepository doctorRepository) {
         this.doctorRepository = doctorRepository;
     }
 
@@ -25,15 +27,13 @@ public class DoctorService {
     }
 
     public Doctor getDoctorById(Long id) {
-        return doctorRepository.findById(id).orElse(null);
+        return findDoctorById(id);
     }
 
     //Update the Doctor details in Database
-    public Doctor updateDoctor(Long id, Doctor doctorDetails){
-        Doctor existingDoctor = doctorRepository.findById(id).orElse(null);
-        if(existingDoctor == null) {
-            return null;
-        }
+    public Doctor updateDoctor(Long id, Doctor doctorDetails) {
+        Doctor existingDoctor = findDoctorById(id);
+
         existingDoctor.setName(doctorDetails.getName());
         existingDoctor.setSpecialization(doctorDetails.getSpecialization());
         existingDoctor.setExperienceYears(doctorDetails.getExperienceYears());
@@ -44,12 +44,13 @@ public class DoctorService {
 
     }
 
-    public boolean deleteDoctor(Long id) {
-        if(!doctorRepository.existsById(id)){
-            return false;
-        }
-        doctorRepository.deleteById(id);
-        return true;
+    public void deleteDoctor(Long id) {
+        Doctor doctor = findDoctorById(id);
+        doctorRepository.delete(doctor);
+    }
+
+    private Doctor findDoctorById(Long id) {
+        return doctorRepository.findById(id).orElseThrow(() -> new DoctorNotFoundException("Doctor not found with id: " + id));
     }
 
 }
