@@ -1,14 +1,12 @@
 package com.medicare.controller;
 
-import com.medicare.entity.Doctor;
-import com.medicare.response.ValidationErrorResponse;
+import com.medicare.entity.DoctorProfile;
 import com.medicare.service.DoctorService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.print.Doc;
 import java.util.List;
 
 @RestController
@@ -22,34 +20,32 @@ public class DoctorController {
     }
 
     @PostMapping
-    public ResponseEntity<Doctor> createDoctor(@Valid @RequestBody Doctor doctor) {
-        Doctor savedDoctor = doctorService.createDoctor(doctor);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedDoctor);
+    public ResponseEntity<DoctorProfile> createDoctor(@Valid @RequestBody DoctorProfile doctorProfile) {
+        DoctorProfile savedDoctorProfile = doctorService.createDoctor(doctorProfile);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedDoctorProfile);
     }
 
     @GetMapping
-    public ResponseEntity<List<Doctor>> getAllDoctors() {
-        List<Doctor> doctors = doctorService.getAllDoctors();
-        return ResponseEntity.ok(doctors);
+    public ResponseEntity<List<DoctorProfile>> getAllDoctors() {
+        List<DoctorProfile> doctorProfiles = doctorService.getAllDoctors();
+        return ResponseEntity.ok(doctorProfiles);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Doctor> getDoctorById(@PathVariable Long id) {
-        Doctor doctor = doctorService.getDoctorById(id);
-        return ResponseEntity.ok(doctor);
+    public ResponseEntity<DoctorProfile> getDoctorById(@PathVariable Long id) {
+        DoctorProfile doctorProfile = doctorService.getDoctorById(id);
+        return ResponseEntity.ok(doctorProfile);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Doctor> updateDoctor(@PathVariable Long id, @Valid @RequestBody Doctor doctor){
-        Doctor updatedDoctor = doctorService.updateDoctor(id, doctor);
-        return ResponseEntity.ok(updatedDoctor);
+    public ResponseEntity<DoctorProfile> updateDoctor(@PathVariable Long id, @Valid @RequestBody DoctorProfile doctorProfile) {
+        DoctorProfile updatedDoctorProfile = doctorService.updateDoctor(id, doctorProfile);
+        return ResponseEntity.ok(updatedDoctorProfile);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteDoctor(@PathVariable Long id) {
         doctorService.deleteDoctor(id);
         return ResponseEntity.noContent().build();
-
     }
-
 }

@@ -1,27 +1,22 @@
 package com.medicare.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import com.medicare.entity.User;
 
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "doctors")
-public class Doctor {
+@Table(name = "doctor_profiles")
+public class DoctorProfile {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Doctor name is required")
-    @Size(min = 3, max = 100, message = "Doctor name must be between 3 to 100 characters")
-    @Column(nullable = false)
-    private String name;
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @NotBlank(message = "Specialization is required")
     @Size(max = 100, message = "Specialization cannot exceed 100 characters")
@@ -43,21 +38,20 @@ public class Doctor {
     @Column(name = "photo_url")
     private String photoUrl;
 
+    public DoctorProfile() {
+    }
+
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public User getUser() {
+        return user;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String getSpecialization() {
