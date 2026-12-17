@@ -15,7 +15,7 @@ public class DoctorProfileRequest {
     @NotNull(message = "Experience is required")
     @Min(0)
     @Max(60)
-    private Integer experienceYear;
+    private Integer experienceYears;
 
     @NotNull(message = "Consultation fee is required")
     @Positive
@@ -40,12 +40,12 @@ public class DoctorProfileRequest {
         this.specialization = specialization;
     }
 
-    public Integer getExperienceYear() {
-        return experienceYear;
+    public Integer getExperienceYears() {
+        return experienceYears;
     }
 
-    public void setExperienceYear(Integer experienceYear) {
-        this.experienceYear = experienceYear;
+    public void setExperienceYears(Integer experienceYears) {
+        this.experienceYears = experienceYears;
     }
 
     public BigDecimal getConsultationFee() {

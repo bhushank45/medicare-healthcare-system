@@ -1,5 +1,6 @@
 package com.medicare.controller;
 
+import com.medicare.dto.DoctorProfileRequest;
 import com.medicare.entity.DoctorProfile;
 import com.medicare.service.DoctorService;
 import jakarta.validation.Valid;
@@ -20,8 +21,8 @@ public class DoctorController {
     }
 
     @PostMapping
-    public ResponseEntity<DoctorProfile> createDoctor(@Valid @RequestBody DoctorProfile doctorProfile) {
-        DoctorProfile savedDoctorProfile = doctorService.createDoctor(doctorProfile);
+    public ResponseEntity<DoctorProfile> createDoctor(@Valid @RequestBody DoctorProfileRequest request) {
+        DoctorProfile savedDoctorProfile = doctorService.createDoctor(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedDoctorProfile);
     }
 
@@ -38,8 +39,8 @@ public class DoctorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<DoctorProfile> updateDoctor(@PathVariable Long id, @Valid @RequestBody DoctorProfile doctorProfile) {
-        DoctorProfile updatedDoctorProfile = doctorService.updateDoctor(id, doctorProfile);
+    public ResponseEntity<DoctorProfile> updateDoctor(@PathVariable Long id, @Valid @RequestBody DoctorProfileRequest request) {
+        DoctorProfile updatedDoctorProfile = doctorService.updateDoctor(id, request);
         return ResponseEntity.ok(updatedDoctorProfile);
     }
 

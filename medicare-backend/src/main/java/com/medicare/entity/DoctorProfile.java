@@ -15,7 +15,7 @@ public class DoctorProfile {
     private Long id;
 
     @OneToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
     @NotBlank(message = "Specialization is required")

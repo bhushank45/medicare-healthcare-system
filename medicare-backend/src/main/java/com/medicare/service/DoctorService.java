@@ -38,7 +38,7 @@ public class DoctorService {
         doctor.setUser(user);
         doctor.setSpecialization(request.getSpecialization());
         doctor.setConsultationFee(request.getConsultationFee());
-        doctor.setExperienceYears(request.getExperienceYear());
+        doctor.setExperienceYears(request.getExperienceYears());
         doctor.setPhotoUrl(request.getPhotoUrl());
 
         return doctorRepository.save(doctor);
@@ -60,7 +60,7 @@ public class DoctorService {
         DoctorProfile existingDoctorProfile = findDoctorById(id);
 
         existingDoctorProfile.setSpecialization(request.getSpecialization());
-        existingDoctorProfile.setExperienceYears(request.getExperienceYear());
+        existingDoctorProfile.setExperienceYears(request.getExperienceYears());
         existingDoctorProfile.setConsultationFee(request.getConsultationFee());
         existingDoctorProfile.setPhotoUrl(request.getPhotoUrl());
 
